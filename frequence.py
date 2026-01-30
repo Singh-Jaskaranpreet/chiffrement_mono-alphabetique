@@ -31,8 +31,8 @@ for c in text:
 # Print the frequences
 for c in alphabet:
 	if c in Occurrences:
-		print (c, Occurrences[c] / length)
+		print(c, Occurrences[c] / length)
 	else:
-		print (c, 0.0)
+		print(c, 0.0)
 
 
