@@ -25,6 +25,7 @@ values = result.split()[1::2] # Keeps only an array of frequences
 
 assert len(values) == len(Alph), "Missing letters"
 for i in range(len(Alph)):
+    print(values[i])
 	assert abs(frequences[i] - float(values[i])) < precision, "Wrong frequence for " + Alph[i]
 print("Test fréquences: OK")
 
