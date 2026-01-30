@@ -11,7 +11,7 @@ name = sys.argv[1]
 
 with open(name,"r") as f:
 	text=f.read() #une chaine de charaterce
-print(text)
+
 
 
 
