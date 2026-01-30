@@ -24,12 +24,12 @@ for c in text:
 	if c in Occurrences:
 		Occurrences[c] += 1
 	else:
-		Occurrences[c] = 0
+		Occurrences[c] = 1
 
 
 
 # Print the frequences
-for c in text:
+for c in alphabet:
 	if c in Occurrences:
 		print (c, Occurrences[c] / length)
 	else:
