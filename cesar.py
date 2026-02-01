@@ -19,7 +19,7 @@ if(sys.argv[2] == 'd'):
 
 
 texte = sys.argv[3]
-print(texte)
+#print(texte)
 
 texte_chiff = ""
 base = ord('A')
