@@ -12,6 +12,13 @@ plaintext_eval = 0
 decryption_key = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 iter = 0
 
+if(len(argv) < 1):
+    print("il faut un fichier comme argument")
+    exit(1)
+
+
+
+
 # Do not modify these lines except for variable names
 print ("texte chiffré\n" + ciphertext)
 print ("évaluation " + str(ciphertext_eval))

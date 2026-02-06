@@ -1,0 +1,5 @@
+texte1 -> texte5
+texte2 -> texte8
+texte3 -> texte4
+texte6 -> texte10
+texte7 -> texte9
