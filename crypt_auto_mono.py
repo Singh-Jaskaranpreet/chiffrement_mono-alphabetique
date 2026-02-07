@@ -61,7 +61,7 @@ def echange_pos(clef):
     newC[j] = tmp
     return "".join(newC)
 
-iter_max = 15000
+iter_max = 20000
 ciphertext_eval = score(ciphertext)
 plaintext_eval = ciphertext_eval
 plaintext = dechiffrement(ciphertext,decryption_key)
@@ -70,7 +70,7 @@ for i in range(iter_max):
     current_key = echange_pos(decryption_key)
     current_text = dechiffrement(ciphertext,current_key)
     current_score = score(current_text)
-    if current_score > plaintext_eval:
+    if current_score >= plaintext_eval:
         plaintext_eval = current_score
         plaintext = current_text
         decryption_key = current_key
