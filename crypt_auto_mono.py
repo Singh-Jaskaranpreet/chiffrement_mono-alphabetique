@@ -60,7 +60,7 @@ def echange_pos(clef):
     newC[j] = tmp
     return "".join(newC)
 
-iter_max = 5000
+iter_max = 15000
 ciphertext_eval = score(ciphertext)
 plaintext_eval = ciphertext_eval
 plaintext = dechiffrement(ciphertext,decryption_key)
