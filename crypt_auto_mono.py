@@ -25,7 +25,8 @@ with open(sys.argv[1],'r') as fs:
 dico_tetra = {}
 with open("./nb_tetra_fr.csv",'r') as f:
     for line in f:
-        dico_tetra[line.split(";")[0]] = float(line.split(";")[1])
+        part = line.split(";")
+        dico_tetra[part[0]] = float(part[1])
 
 def score(texte):
     e = 0
