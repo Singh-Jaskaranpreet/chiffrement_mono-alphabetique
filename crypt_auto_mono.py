@@ -4,6 +4,7 @@
 # Where file contains the ciphertext
 # It is recommended to write a few functions for this exercise
 import sys
+sys.stdout.reconfigure(encoding='utf-8')
 import math
 import random
 
@@ -19,8 +20,9 @@ if(len(sys.argv) < 2):
     print("il faut un fichier comme argument")
     exit(1)
 
-with open(sys.argv[1],'r') as fs:
-    ciphertext += fs.read()
+with open(sys.argv[1], 'r') as fs:
+    # On enlève les retours à la ligne impérativement
+    ciphertext = fs.read().replace('\n', '').replace('\r', '')
 
 dico_tetra = {}
 with open("./nb_tetra_fr.csv",'r') as f:
@@ -43,11 +45,8 @@ def dechiffrement(texte,clef):
     alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     res = ""
     for i in texte:
-        if i in clef:
-            index = clef.index(i)
-            res += alphabet[index]
-        else:
-            res += i
+        index = clef.index(i)
+        res += alphabet[index]
     return res
 
 def echange_pos(clef):
@@ -61,7 +60,7 @@ def echange_pos(clef):
     newC[j] = tmp
     return "".join(newC)
 
-iter_max = 20000
+iter_max = 3000
 ciphertext_eval = score(ciphertext)
 plaintext_eval = ciphertext_eval
 plaintext = dechiffrement(ciphertext,decryption_key)
@@ -76,17 +75,20 @@ for i in range(iter_max):
         decryption_key = current_key
     
     iter += 1
+encryption_key = decryption_key
+alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+dec_list = [''] * 26
 
+for char in encryption_key:
+   
+    index = alphabet.index(char)
+    dec_list[index] = alphabet[encryption_key.index(char)]
+
+decryption_key = "".join(dec_list)
+
+   
+        
     
-
-
-
-
-
-
-
-
-
 # Do not modify these lines except for variable names
 print ("texte chiffré\n" + ciphertext)
 print ("évaluation " + str(ciphertext_eval))
